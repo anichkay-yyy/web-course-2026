@@ -1,0 +1,61 @@
+<main>
+  <strong>✓ ПЛАН ДНЯ</strong>
+  <h1>Мои задачи</h1>
+  <header>
+    <small
+      >Всего: {{store.tasks.length}} · Осталось:
+      {{store.tasks.length-store.done}} · Выполнено: {{store.done}}</small
+    >
+    <progress
+      aria-label="Прогресс"
+      [max]="store.tasks.length||1"
+      [value]="store.done"
+    ></progress>
+  </header>
+  <form (ngSubmit)="add()">
+    <input
+      name="text"
+      aria-label="Задача"
+      placeholder="Что нужно сделать?"
+      maxlength="180"
+      [(ngModel)]="text"
+    />
+    <select aria-label="Статус" name="completed" [(ngModel)]="completed">
+      <option [ngValue]="false">Активная</option>
+      <option [ngValue]="true">Выполнена</option>
+    </select>
+    <button type="submit" [disabled]="!text.trim()">＋ Добавить</button>
+  </form>
+  <p *ngIf="store.error" role="alert">{{store.error}}</p>
+  <section>
+    <nav>
+      <button
+        *ngFor="let name of filters"
+        [attr.aria-pressed]="filter===name"
+        (click)="filter=name"
+      >
+        {{name}}
+      </button>
+      <select aria-label="Сортировка" [(ngModel)]="order">
+        <option>Сначала новые</option>
+        <option>Сначала старые</option>
+        <option>По алфавиту</option>
+      </select>
+    </nav>
+    <ng-container *ngIf="visible as tasks">
+      <p *ngIf="!tasks.length">Здесь пока нет задач</p>
+      <ul>
+        <li *ngFor="let task of tasks">
+          <label
+            ><input
+              type="checkbox"
+              [checked]="task.completed"
+              (change)="store.toggle(task)"
+            /><span>{{task.text}}</span></label
+          >
+          <button (click)="store.remove(task.id)">Удалить</button>
+        </li>
+      </ul></ng-container
+    >
+  </section>
+</main>
