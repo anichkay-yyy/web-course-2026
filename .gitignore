@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.angular/
+coverage/
+dist/
+*.sqlite*
+.env*
+.DS_Store
+*.log
