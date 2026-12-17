@@ -1,0 +1,19 @@
+{
+  "name": "todo-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run --environment jsdom"
+  },
+  "dependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^29.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
