@@ -1,7 +1,10 @@
 import { createElement as h } from "react";
 import { it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import App, { TodoForm, TodoItem } from "./App";
+import App from "./App";
+import { TodoForm } from "./components/TodoForm";
+import { TodoItem } from "./components/TodoItem";
+
 afterEach(() => {
   cleanup();
   localStorage.clear();
